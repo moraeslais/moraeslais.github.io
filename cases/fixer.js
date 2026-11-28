@@ -146,7 +146,6 @@ function fixerView(lang, esc, backLabel, nextLabel){
  <h2>${esc(F.h.problem)}</h2>${F.problem.map(p=>`<p>${esc(p)}</p>`).join('')}
  <blockquote class="hmw">${esc(F.hmw)}</blockquote>
  ${typeof hypBlock==='function'?hypBlock(F.hyp):''}
- <h2>${esc(F.h.role)}</h2><ul>${F.role.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
  <h2>${esc(F.h.scope)}</h2><p>${esc(F.scopeIntro)}</p>
  <ol class="fx-goal">${F.goal.map(g=>`<li>${esc(g)}</li>`).join('')}</ol>
  ${tbl(F.scopeCols, F.scope)}
@@ -154,7 +153,6 @@ function fixerView(lang, esc, backLabel, nextLabel){
  <div class="fx-axes">${F.axes.map(([t,d])=>`<div><b>${esc(t)}</b><em>0–25</em><span>${esc(d)}</span></div>`).join('')}</div>
  <div class="fx-bands">${F.bands.map(([t,r],i)=>`<span class="b${i}"><b>${esc(t)}</b> ${esc(r)}</span>`).join('')}</div>
  <figure class="fx-img"><img src="${FX_IMG}card.webp" alt="${esc(F.cardAlt)}" loading="lazy" width="1080" height="557"></figure>
- <h3>${esc(F.rulesT)}</h3><div class="decisions">${F.rules.map(([t,d])=>`<div class="dec"><b>✦ ${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}</div>
  <h2>${esc(F.h.flow)}</h2><p>${esc(F.flowP)}</p>
  <figure class="fx-img"><div class="land-scroll" tabindex="0" role="region" aria-label="${esc(F.flowAlt)}"><img src="${FX_IMG}fluxo.webp" alt="${esc(F.flowAlt)}" loading="lazy" width="1175" height="2100"></div></figure><p class="cap">${esc(F.flowCap)}</p>
  <h2>${esc(F.h.decisions)}</h2>
@@ -165,8 +163,6 @@ function fixerView(lang, esc, backLabel, nextLabel){
  <p><a class="btn primary" href="${proto}" target="_blank" rel="noopener">${esc(F.deskT)} ↗</a></p>
  <h2>${esc(F.h.brand)}</h2><p>${esc(F.brandP)}</p>
  <div class="fx-brand">${F.brandImgs.map(([f,c])=>`<figure class="fx-img"><img src="${FX_IMG}${f}.webp" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>
- <h2>${esc(F.h.handoff)}</h2><ul>${F.handoff.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
- <div class="callout"><p class="hud">▶ in progress</p><p style="margin:0">${esc(F.progress)}</p></div>
  <h2>${esc(F.h.team)}</h2><p>${esc(F.teamP)}</p>
  <ul class="fx-team">${F.team.map(([n,r])=>`<li><b>${esc(n)}</b><span>${esc(r)}</span></li>`).join('')}</ul>
  <h2>${esc(F.h.learn)}</h2><div class="decisions">${F.learn.map(([t,d])=>`<div class="dec"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}</div>

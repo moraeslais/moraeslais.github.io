@@ -132,13 +132,11 @@ function venziView(lang, esc, backLabel, nextLabel, protoUrl){
  ${typeof hypBlock==='function'?hypBlock(Q.hyp):''}
  <h2>${esc(Q.h.research)}</h2>
  <div class="decisions">${Q.findings.map(([t,d,s])=>`<div class="dec"><b>${esc(t)}</b><span>${esc(d)}</span><small class="vz-src">${esc(Q.srcWord)}: ${src(s)}</small></div>`).join('')}</div>
- <h2>${esc(Q.h.bench)}</h2>${tbl(Q.benchCols,Q.bench,true)}
  <p><b>${esc(Q.gap)}</b></p>
  <h2>${esc(Q.h.who)}</h2><div class="cards3">${Q.who.map(([t,d],i)=>`<div class="pcard" style="background:${['var(--mint)','var(--sky)','var(--butter)'][i]};color:${['var(--on-mint)','var(--ink)','var(--on-butter)'][i]}"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}</div>
  <p class="u-muted">${esc(Q.whoNote)}</p>
  <div class="vz-pair">${dk('login','Login')}${dk('equipe','Equipe')}</div>
  <h2>${esc(Q.h.scope)}</h2>${tbl(Q.scopeCols,Q.scope)}<p>${esc(Q.scopeNote)}</p>
- <h2>${esc(Q.h.principles)}</h2><div class="decisions">${Q.principles.map(([t,d])=>`<div class="dec"><b>✦ ${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}</div>
  <figure class="sketch paper narrow"><img src="img/rascunhos/venzi-faltas.webp" alt="${({pt:'Rascunho à mão do card Hoje, quem pode faltar: Ana às 14h risco alto, João às 15h médio, Bia às 16h baixo, com a nota recepção decide em 5 segundos?',en:'Hand sketch of the Today, who might miss card: Ana 2pm high risk, João 3pm medium, Bia 4pm low, with the note can the front desk decide in 5 seconds?',es:'Boceto a mano de la tarjeta Hoy, quién puede faltar: Ana 14h riesgo alto, João 15h medio, Bia 16h bajo, con la nota ¿la recepción decide en 5 segundos?'})[lang]}" loading="lazy"><figcaption class="cap">${({pt:'O primeiro rascunho do painel: a recepção precisa decidir em segundos.',en:'The dashboard\x27s first sketch: the front desk has to decide in seconds.',es:'El primer boceto del panel: la recepción tiene que decidir en segundos.'})[lang]}</figcaption></figure>
  <h2>${esc(Q.h.flow)}</h2><ol class="u-steps">${Q.flow.map(([t,d])=>`<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol>
  <div class="vz-pair">${dk('lista',Q.flow[3][0])}${dk('encaixe',Q.flow[5][0])}</div>
@@ -150,8 +148,6 @@ function venziView(lang, esc, backLabel, nextLabel, protoUrl){
  <div class="swatches">${VZ_SW.map(([c,n])=>`<div><span style="background:${c}"></span><b>${esc(n)}</b><code>${c}</code></div>`).join('')}</div>
  <div class="cards3">${Q.type.map(([f,u])=>`<div class="pcard plain"><b style="font-size:24px;line-height:1.2;font-weight:700">${esc(f)}</b><span>${esc(u)}</span></div>`).join('')}</div>
  <h3>${esc(Q.a11yT)}</h3><p>${esc(Q.a11y)}</p>
- <h2>${esc(Q.h.next)}</h2><div class="callout"><p class="hud">▶ next</p><p style="margin:0">${esc(Q.next)}</p></div>
- <h2>${esc(Q.h.metrics)}</h2>${tbl(Q.metricsCols,Q.metrics)}<p class="u-muted">${esc(Q.metricsNote)}</p>
  <h2>${esc(Q.h.learn)}</h2><div class="decisions">${Q.learn.map(([t,d])=>`<div class="dec"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}</div>
  <div class="next"><button class="btn" data-home>${esc(backLabel)}</button><a class="btn primary" href="#case-squad">${esc(nextLabel)}</a></div>
  </div></article>`;

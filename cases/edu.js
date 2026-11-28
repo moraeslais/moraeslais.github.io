@@ -160,7 +160,6 @@ function eduView(lang, esc, backLabel, nextLabel, LINKS){
  <blockquote class="hmw">${esc(E.challenge)}</blockquote>
  ${typeof hypBlock==='function'?hypBlock(E.hyp):''}
  <h2>${esc(E.h.role)}</h2><ul>${E.role.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
- <h2>${esc(E.h.bench)}</h2><p>${esc(E.benchIntro)}</p>${tbl(E.benchCols,E.bench)}
  <h2>${esc(E.h.users)}</h2><div class="cards3">${E.profiles.map(([t,d],i)=>`<div class="pcard" style="background:${['var(--pink-soft)','var(--mint)','var(--butter)'][i]};color:${['var(--berry)','var(--on-mint)','var(--on-butter)'][i]}"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}</div>
  <p>${esc(E.scope)}</p>
  <h2>${esc(E.h.flows)}</h2><ol>${E.flows.map(f=>`<li>${esc(f)}</li>`).join('')}</ol>
@@ -169,8 +168,6 @@ function eduView(lang, esc, backLabel, nextLabel, LINKS){
  <h2>${esc(X.hDesk)}</h2><p>${esc(X.deskP)}</p>
  <div class="dgrid">${[['d02-comecar',X.d[0]],['d05-trilha',X.d[1]],['d07-mentorina',X.d[2]],['d09-questao',X.d[3]],['d10-resultado',X.d[4]],['d12-feedback',X.d[5]]].map(([f,c])=>`<figure class="browser-f sm"><div class="bf-bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="img/edu/desk/${f}.webp" alt="${esc(c)}" loading="lazy" width="1440" height="900"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>
  <p><a class="btn primary" href="edu/desktop.html" target="_blank" rel="noopener">${esc(X.openDesk)} ↗</a></p>
- <h3>${esc(X.hLand)}</h3><p>${esc(X.landP)}</p>
- <figure class="browser-f land"><div class="bf-bar" aria-hidden="true"><i></i><i></i><i></i><span>edumentor.ai</span></div><div class="land-scroll" tabindex="0" role="region" aria-label="${esc(X.landAlt)}"><img src="img/edu/landing.webp" alt="${esc(X.landAlt)}" loading="lazy" width="1200" height="6236"></div></figure><p class="cap">${esc(X.landCap)} <a href="https://edumentor.rayribeirost.dev/" target="_blank" rel="noopener">${esc(X.landLive)} ↗</a></p>
  <h2>${esc(E.h.ai)}</h2><p>${esc(E.aiIntro)}</p>
  <div class="decisions">${E.ai.map(([t,d])=>`<div class="dec"><b>✦ ${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}</div>
  <div class="phones">${ph('v13-11-mentorina','Mentorina')}${ph('v13-17-feedback','Essay feedback')}${ph('v13-18-como-nota','How the grade is calculated')}</div><p class="cap">${esc(E.capAi)}</p>
@@ -182,11 +179,7 @@ function eduView(lang, esc, backLabel, nextLabel, LINKS){
  <h2>${esc(E.h.writing)}</h2><p>${esc(E.writingIntro)}</p>${tbl(E.writingCols,E.writing)}
  <h2>${esc(E.h.valid)}</h2><p>${esc(E.validIntro)}</p>
  ${E.pairs.map(([f,c])=>`<div class="pair"><div><span class="vtag old">${esc(E.before)}</span>${ph('v10-'+f,'Before')}</div><div><span class="vtag">${esc(E.after)}</span>${ph('v13-'+f,'After')}</div><p class="cap">${esc(c)}</p></div>`).join('')}
- <h3>${esc(E.iterH)}</h3><p>${esc(E.iterIntro)}</p>
- <div class="decisions">${E.iter.map(([t,d])=>`<div class="dec"><b>✦ ${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}</div>
  <div class="phones">${ph('v13-13-questao','Mock-exam question with instant feedback')}${ph('v13-16-redacao','Essay written in parts')}${ph('v13d-09-home','Home in dark mode')}</div><p class="cap">${esc(E.capIter)}</p>
- <div class="callout"><p class="hud">▶ in progress</p><p style="margin:0">${esc(E.inProgress)}</p></div>
- <h2>${esc(E.h.metrics)}</h2>${tbl(E.metricsCols,E.metrics)}
  <h2>${esc(E.h.learn)}</h2><div class="decisions">${E.learn.map(([t,d])=>`<div class="dec"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}</div>
  <div class="next"><button class="btn" data-home>${esc(backLabel)}</button><a class="btn primary" href="#case-fixer">${esc(nextLabel)}</a></div>
  </div></article>`;

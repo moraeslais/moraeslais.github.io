@@ -130,6 +130,16 @@ code{font-family:Inter,system-ui,sans-serif}
 .ph{margin:0;border-radius:26px;overflow:hidden;border:6px solid #1c0f12;background:#1c0f12;box-shadow:0 10px 30px rgba(90,10,30,.14)}
 .ph img{width:100%;height:auto;display:block}
 @media(max-width:720px){.phones,.phones.four{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-phones .ph:nth-child(3){display:none}}
+.tldr{max-width:1040px;margin:28px 0 8px;border:2px solid var(--ink);border-radius:8px;box-shadow:4px 4px 0 var(--hs,var(--ink));background:var(--card,#fff);overflow:hidden}
+.tldr-h{display:flex;align-items:center;gap:10px;padding:14px 22px;background:var(--ink);color:var(--paper,#fff);font:700 12px/1 Inter;letter-spacing:.1em;text-transform:uppercase}
+.tldr-h span{font-weight:500;letter-spacing:.02em;text-transform:none;opacity:.75}
+.tldr dl{margin:0;padding:6px 22px 10px}
+.tldr dl>div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.tldr dl>div:first-child{border-top:0}
+.tldr dt{font:700 11.5px/1.5 Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--cocoa);padding-top:2px}
+.tldr dd{margin:0;font-size:16px;line-height:1.55;max-width:none}
+.tldr .res dd{font-weight:600}
+@media(max-width:640px){.tldr dl>div{grid-template-columns:1fr;gap:4px}}
 .hyp-s{display:flex;gap:14px;align-items:stretch;max-width:1040px;margin:24px 0 8px;padding:18px 20px;border:2px dashed var(--line);border-radius:8px}
 .hyp-s b{display:block;font:700 11.5px/1.2 Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--cocoa);margin-bottom:6px}
 .hyp-s>div{flex:1 1 0;min-width:0}.hyp-s p{margin:0;font-size:14.5px;line-height:1.5}
@@ -226,6 +236,7 @@ function view(id){const t=L[S.lang];
  if(id==='squad')return squadView(S.lang,esc,t.back,t.next,LINKS.squadProto);
  if(id==='ds')return dsView(S.lang,esc,t.back,t.next);
  return unifyView(S.lang,esc,t.back,t.next);}
+function tldrBlock(T){if(!T)return '';const e=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');return `<section class="tldr" aria-label="${e(T.h)}"><div class="tldr-h">⏱ ${e(T.h)} <span>${e(T.sub||'')}</span></div><dl>${T.rows.map(([k,v],i)=>`<div${i===3?' class="res"':''}><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`).join('')}</dl></section>`}
 /* "O que não estava claro / Minha hipótese / Como testei" block, shared by the cases */
 function hypBlock(H){if(!H)return '';if(H.short){const e=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');return `<div class="hyp-s">${H.items.map(([t,v])=>`<div><b>${e(t)}</b><p>${e(v)}</p></div>`).join('<span class="hyp-ar" aria-hidden="true">→</span>')}</div>`}const e=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');const body=v=>Array.isArray(v)?`<ul>${v.map(x=>`<li>${e(x)}</li>`).join('')}</ul>`:`<p>${e(v)}</p>`;
  return `<section class="hyp" aria-label="${e(H.label)}">${H.items.map(([t,v],i)=>`<div><b><i>${i+1}</i>${e(t)}</b>${body(v)}</div>`).join('')}${H.result?`<div class="res"><b><i>${H.items.length+1}</i>${e(H.result[0])}</b>${H.result[1].map(x=>`<p>${e(x)}</p>`).join('')}</div>`:''}${H.next?`<div class="next"><b>${e(H.next[0])}</b>${body(H.next[1])}</div>`:''}</section>`}
@@ -250,7 +261,7 @@ function render(keepScroll){
 
 function balance(){const gcd=(a,b)=>b?gcd(b,a%b):a;
  document.querySelectorAll('article.case .wrap *').forEach(g=>{
-  if(g.dataset.bal===undefined){const cs=getComputedStyle(g);if(cs.display!=='grid'||g.tagName==='TABLE'||g.classList.contains('hyp')||g.classList.contains('hyp-s'))return;const k=[...g.children];if(k.length<3||k.some(c=>c.tagName!==k[0].tagName))return;g.dataset.bal=g.style.gridTemplateColumns||''}
+  if(g.dataset.bal===undefined){const cs=getComputedStyle(g);if(cs.display!=='grid'||g.tagName==='TABLE'||g.classList.contains('hyp')||g.classList.contains('hyp-s')||g.closest('.tldr'))return;const k=[...g.children];if(k.length<3||k.some(c=>c.tagName!==k[0].tagName))return;g.dataset.bal=g.style.gridTemplateColumns||''}
   const k=[...g.children];g.style.gridTemplateColumns=g.dataset.bal;k.forEach(c=>c.style.gridColumn='');
   const n=k.length,cols=new Set(k.map(c=>Math.round(c.getBoundingClientRect().left))).size;
   if(g.classList.contains('phones')&&n===4&&innerWidth>700){g.style.gridTemplateColumns='repeat(4,minmax(0,1fr))';return}

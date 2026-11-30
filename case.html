@@ -226,7 +226,7 @@ const L={
 const COVERS={unify:['img/capa-unify.webp','UNI FY'],edu:['img/capa-edu.webp','EduMentor AI'],fixer:['img/capa-fixer.webp','Fixer AI'],venzi:['img/capa-venzi.webp','Venzi'],squad:['img/capa-squad.webp','Squad'],ds:['img/capa-ds.webp','laís.ds']};
 const LINKS={proto:'edu/index.html',venziProto:'venzi/index.html',squadProto:'squad/index.html'};
 const root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
-const S={get theme(){return root.dataset.theme||(mq.matches?'dark':'light')},lang:(()=>{try{const l=localStorage.getItem('lm-lang');return ['pt','en','es'].includes(l)?l:'pt'}catch(e){return 'pt'}})()};
+const S={get theme(){return root.dataset.theme||(mq.matches?'dark':'light')},lang:(()=>{try{const q=new URLSearchParams(location.search).get('lang');if(['pt','en','es'].includes(q)){localStorage.setItem('lm-lang',q);return q}const l=localStorage.getItem('lm-lang');return ['pt','en','es'].includes(l)?l:'pt'}catch(e){return 'pt'}})()};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const m=document.getElementById('main'),toc=document.getElementById('toc');
 function view(id){const t=L[S.lang];

@@ -1,10 +1,6 @@
-Correções de 08/12 (piloto/beta + contraste do tema escuro)
+Correções de 10/12 (tirar a auditoria das 179 telas e o "modelo para os próximos produtos")
 
-Suba estes arquivos no repositório moraeslais.github.io, substituindo os atuais, no mesmo lugar:
-- case.html          → contraste no tema escuro (bloco "Em 30 segundos" e rótulos "Hipótese"/"Como testei")
-- cases/unify.js     → textos do case UNI FY em PT/EN/ES (beta fechada, piloto, QA 8 rodadas: 74/60) + botão "Continuar" do mock
-- index.html         → textos da home em PT/EN/ES (beta fechada, 74/60)
-- cv.html, cv-en.html, cv-es.html → experiência UNI FY corrigida
-- cv/ (os 3 PDFs) → currículos para download com os números novos (substituem os da pasta cv do site)
-
-Base usada: exatamente os arquivos que estão no ar hoje (conferidos por hash).
+Suba estes 2 arquivos no repositório moraeslais.github.io, substituindo os atuais, no mesmo lugar:
+- cases/unify.js → case UNI FY em PT/EN/ES: sai a seção "Auditoria design × implementação" e o "~179 telas";
+                    a seção "Conciliando design e código" vira uma seção própria; sai "virou modelo para os próximos produtos"
+- case.html      → só troca o número da versão dos scripts (?v=20261210a), para o navegador de quem já visitou baixar o arquivo novo
